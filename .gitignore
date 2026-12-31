@@ -1,0 +1,19 @@
+# Build artifacts & debug files
+*.exe
+*.pdb
+*.res
+*.obj
+*.o
+*.log
+*.lnk
+
+# macOS build outputs
+macos/SmoothScroll
+macos/SmoothScroll.app/
+.DS_Store
+
+# Editor / OS junk
+Thumbs.db
+desktop.ini
+.vscode/
+.vs/

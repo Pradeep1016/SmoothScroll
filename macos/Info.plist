@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>SmoothScroll</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.smoothscroll.macos</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>SmoothScroll</string>
+    <key>CFBundleDisplayName</key>
+    <string>SmoothScroll</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>5.0</string>
+    <key>CFBundleVersion</key>
+    <string>5.0.0</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>11.0</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <!-- Keep Dock icon + menu-bar icon, like Windows tray + window -->
+    <key>LSUIElement</key>
+    <false/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <!-- Needed for Option-key detection + event tap UX -->
+    <key>NSAppleEventsUsageDescription</key>
+    <string>SmoothScroll intercepts mouse-wheel events to make scrolling smooth.</string>
+</dict>
+</plist>

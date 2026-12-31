@@ -1,0 +1,32 @@
+#include <windows.h>
+
+1 ICON "app.ico"
+
+1 VERSIONINFO
+FILEVERSION     5,0,0,0
+PRODUCTVERSION  5,0,0,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "CompanyName",      "Pradeep Poudel\0"
+            VALUE "FileDescription",  "SmoothScroll - Display-Sync Physics Scrolling Engine\0"
+            VALUE "FileVersion",      "5.0.0.0\0"
+            VALUE "InternalName",     "SmoothScroll\0"
+            VALUE "LegalCopyright",   "Copyright (c) 2026 Pradeep Poudel (MIT License)\0"
+            VALUE "OriginalFilename", "SmoothScroll.exe\0"
+            VALUE "ProductName",      "SmoothScroll\0"
+            VALUE "ProductVersion",   "5.0.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

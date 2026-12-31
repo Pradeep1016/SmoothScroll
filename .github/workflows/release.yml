@@ -1,0 +1,61 @@
+name: Build & Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows EXE
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up MinGW (MSYS2)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: false
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-binutils
+
+      - name: Compile SmoothScroll.exe
+        shell: msys2 {0}
+        run: |
+          windres resource.rc -O coff -o resource.res
+          gcc SmoothScroll.c resource.res -o SmoothScroll.exe \
+            -mwindows -static-libgcc -luser32 -lshell32 -lgdi32 -ldwmapi -lole32 -luuid -O2 -s
+          ls -lh SmoothScroll.exe
+          objdump -p SmoothScroll.exe | grep "DLL Name"
+
+      - name: Upload Windows artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SmoothScroll-Windows
+          path: SmoothScroll.exe
+
+      - name: Publish to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: SmoothScroll.exe
+          generate_release_notes: true
+
+  build-macos:
+    name: Verify macOS Build
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build SmoothScroll.app
+        run: |
+          cd macos
+          ./build_mac.sh
