@@ -221,7 +221,7 @@ static CGEventRef tap_callback(CGEventTapProxy proxy, CGEventType type,
 @interface AppDelegate : NSObject <NSApplicationDelegate>
 @property (strong) NSWindow *window;
 @property (strong) NSStatusItem *statusItem;
-@property (strong) NSButton *toggle;
+@property (strong) NSSwitch *toggle;
 @property (strong) NSSlider *speedSlider, *durSlider;
 @property (strong) NSTextField *speedVal, *durVal, *stateLabel;
 @property (strong) NSSegmentedControl *easeSeg;
@@ -313,7 +313,9 @@ static CGEventRef tap_callback(CGEventTapProxy proxy, CGEventType type,
         [self label:@"CVDisplayLink sync — frame-perfect, zero stutter" size:10 bold:NO color:[NSColor secondaryLabelColor]]
     ]];
     t1.orientation = NSUserInterfaceLayoutOrientationVertical;
-    self.toggle = [NSButton switchButtonWithTitle:@"" target:self action:@selector(onToggle:)];
+    self.toggle = [[NSSwitch alloc] init];
+    self.toggle.target = self;
+    self.toggle.action = @selector(onToggle:);
     [r1 addArrangedSubview:t1]; [r1 addArrangedSubview:self.toggle];
     [stack addArrangedSubview:c1];
 
