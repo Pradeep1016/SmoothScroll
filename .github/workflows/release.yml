@@ -58,4 +58,4 @@ jobs:
       - name: Build SmoothScroll.app
         run: |
           cd macos
-          ./build_mac.sh
+          sh build_mac.sh
